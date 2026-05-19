@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4 custom theme ─── */
+@theme {
+  /* Colors */
+  --color-cream:    #f7f2ea;
+  --color-cream2:   #ede5d5;
+  --color-sand:     #d6c9b0;
+  --color-sage:     #7a9e7e;
+  --color-sage-d:   #4e7352;
+  --color-terra:    #b86a3c;
+  --color-terra-l:  #d4845a;
+  --color-ink:      #1a1a14;
+  --color-ink-2:    #2e2e24;
+  --color-gold:     #c9a65a;
+
+  /* Fonts */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans:  "Jost", system-ui, sans-serif;
+
+  /* Animation */
+  --animate-rise-in:     riseIn 1s ease forwards;
+  --animate-scroll-pulse: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ─── Keyframes ─── */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ─── Base styles ─── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #f7f2ea;
+  color: #1a1a14;
+  font-family: "Jost", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Custom cursor ─── */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: white; border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.4); border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: left 0.1s ease, top 0.1s ease;
+  mix-blend-mode: difference;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #1a1a14; }
+::-webkit-scrollbar-thumb { background: #c9a65a; border-radius: 2px; }
+
+/* ─── Drag cursor ─── */
+.drag-scroll { cursor: grab; }
+.drag-scroll:active { cursor: grabbing; }
+
+/* ─── Utility: hide scrollbar ─── */
+.scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
